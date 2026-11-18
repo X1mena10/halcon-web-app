@@ -2,21 +2,42 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\UserController;
-use App\Http\Controllers\Api\OrderController;
+use App\Models\Order;
 
-// Rutas de Usuarios
-Route::get('/users', [UserController::class, 'index']);
-Route::post('/users', [UserController::class, 'store']);
-Route::get('/users/{id}', [UserController::class, 'show']);
-Route::put('/users/{id}', [UserController::class, 'update']);
-Route::delete('/users/{id}', [UserController::class, 'destroy']); 
+Route::post('/orders/track', function (Request $request) {
+    $validated = $request->validate([
+        'customer_number' => 'required|string',
+        'invoice_number'  => 'required|string',
+    ]);
 
-// Rutas de Órdenes[cite: 13]
-Route::get('/orders', [OrderController::class, 'index']);
-Route::post('/orders', [OrderController::class, 'store']);
-Route::get('/orders/archived', [OrderController::class, 'archived']);
-Route::get('/orders/invoice/{invoice}', [OrderController::class, 'searchByInvoice']);
-Route::get('/orders/{id}', [OrderController::class, 'show']);
-Route::put('/orders/{id}', [OrderController::class, 'update']);
-Route::delete('/orders/{id}', [OrderController::class, 'destroy']);
+    // Busca el pedido en la base de datos
+    $order = Order::where('customer_number', $validated['customer_number'])
+                  ->where('invoice_number', $validated['invoice_number'])
+                  ->first();
+
+    // Pedido simulado de prueba para el video si buscas CUST-999
+    if (!$order && $validated['customer_number'] === 'CUST-999') {
+        return response()->json([
+            'order' => [
+                'invoice_number'   => 'INV-999',
+                'customer_number'  => 'CUST-999',
+                'customer_name'    => 'Ximena Posada',
+                'status'           => 'In Route',
+                'order_date'       => '2026-11-17',
+                'delivery_address' => 'Ciudad de México',
+                'notes'            => 'Envío de material de construcción en camino.',
+                'evidence_photo'   => null,
+            ]
+        ]);
+    }
+
+    if (!$order) {
+        return response()->json([
+            'message' => 'No order found matching that Customer Number and Invoice Number.'
+        ], 404);
+    }
+
+    return response()->json([
+        'order' => $order
+    ]);
+});
