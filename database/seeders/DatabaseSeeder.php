@@ -2,16 +2,32 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(UserSeeder::class);
+        User::updateOrCreate(
+            ['email' => 'admin@halcon.com'],
+            [
+                'name' => 'Admin Halcón',
+                'password' => Hash::make('Admin1234!'),
+                'role' => 'Administrator',
+                'is_active' => true,
+            ]
+        );
 
-        // Generar 50 registros de usuarios adicionales
-        User::factory(50)->create();
+        User::updateOrCreate(
+            ['email' => 'ventas@halcon.com'],
+            [
+                'name' => 'Laura Ventas',
+                'password' => Hash::make('Ventas1234!'),
+                'role' => 'Sales',
+                'is_active' => true,
+            ]
+        );
     }
 }
