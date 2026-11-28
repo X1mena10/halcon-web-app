@@ -12,6 +12,7 @@
             </div>
             <div class="text-end mt-2 mt-md-0">
                 <span class="badge bg-warning text-dark fs-6 me-3">Role: {{ $user->role }}</span>
+              <a href="{{ route('orders.index') }}" class="btn btn-primary btn-sm me-2">Gestión de Pedidos</a>
                 <form action="{{ route('logout') }}" method="POST" class="d-inline">
                     @csrf
                     <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
@@ -26,6 +27,12 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
+
+    @if(in_array(auth()->user()->role, ['Administrator', 'Sales', 'Purchasing', 'Warehouse', 'Route'], true))
+    <div class="mb-4">
+        <a href="{{ route('orders.index') }}" class="btn btn-primary">Gestión de Pedidos</a>
+    </div>
+@endif
 
     @if($errors->any())
         <div class="alert alert-danger">
