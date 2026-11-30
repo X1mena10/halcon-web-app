@@ -46,7 +46,7 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
-    public static function generateNextInvoiceNumber(): string
+   public static function generateNextInvoiceNumber(): string
     {
         $lastOrder = static::withTrashed()
             ->whereNotNull('invoice_number')

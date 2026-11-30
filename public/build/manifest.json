@@ -1,9 +1,12 @@
 {
   "resources/js/app.js": {
-    "file": "assets/app-B0Q7E6np.js",
+    "file": "assets/app-BUjOMWRv.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "css": [
+      "assets/app-BUcqjKc9.css"
+    ]
   },
   "resources/sass/app.scss": {
     "file": "assets/app-2jFFs6xI.css",
